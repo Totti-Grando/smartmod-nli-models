@@ -25,8 +25,8 @@ git clone https://github.com/Totti-Grando/smartmod-nli-models
 cd smartmod-nli-models
 pip install -r requirements.txt
 
-# the repo is private, so download with the GitHub CLI (gh auth login first)
-gh release download v1.0 -p "large-blend-070-openvino.zip" -D models
+# download the weights from the release page (no login needed)
+curl -L --create-dirs -o models/large-blend-070-openvino.zip https://github.com/Totti-Grando/smartmod-nli-models/releases/download/v1.0/large-blend-070-openvino.zip
 python -m zipfile -e models/large-blend-070-openvino.zip models
 
 python nli.py models/large-blend-070-openvino          # smoke test on the Intel GPU
