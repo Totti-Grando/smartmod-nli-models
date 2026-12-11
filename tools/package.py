@@ -21,4 +21,4 @@ for name, src in JOBS.items():
             h.update(chunk)
     sums.append(f"{h.hexdigest()}  {z.name}")
     print(z.name, f"{z.stat().st_size/2**20:.0f} MiB")
-(OUT / "SHA256SUMS.txt").write_text("\n".join(sums) + "\n")
+(OUT / "SHA256SUMS.txt").write_bytes(("\n".join(sums) + "\n").encode())
